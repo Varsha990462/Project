@@ -1,107 +1,110 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Grocery Cards</title>
-
-<style>
+  <title>Grocery Cart</title>
+  <style>
     body {
-        font-family: Arial, sans-serif;
-        background: #f4f4f4;
-        margin: 0;
-        padding: 20px;
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      padding: 20px;
+      width: 400px;
+      margin: auto;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
     }
 
     h2 {
-        text-align: center;
-    }
-
-    .form-container {
-        text-align: center;
-        margin-bottom: 20px;
+      text-align: center;
     }
 
     input {
-        padding: 8px;
-        margin: 5px;
-        border-radius: 5px;
-        border: 1px solid #ccc;
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0;
     }
 
     button {
-        padding: 8px 15px;
-        border: none;
-        background: green;
-        color: white;
-        border-radius: 5px;
-        cursor: pointer;
+      width: 100%;
+      padding: 10px;
+      background: green;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
     }
 
     button:hover {
-        background: darkgreen;
+      background: darkgreen;
     }
 
-    .card-container {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 15px;
-        justify-content: center;
+    ul {
+      list-style: none;
+      padding: 0;
     }
 
-    .card {
-        background: white;
-        width: 180px;
-        padding: 15px;
-        border-radius: 10px;
-        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-        text-align: center;
+    li {
+      display: flex;
+      justify-content: space-between;
+      margin: 5px 0;
     }
 
-    .price {
-        color: green;
-        font-weight: bold;
-        margin-top: 8px;
+    .total {
+      font-weight: bold;
+      margin-top: 15px;
+      text-align: right;
     }
-</style>
+  </style>
 </head>
-
 <body>
 
-<h2>Grocery Items</h2>
+<div class="container">
+  <h2>🛒 Grocery Cart</h2>
 
-<div class="form-container">
-    <input type="text" id="itemName" placeholder="Enter item name">
-    <input type="number" id="itemPrice" placeholder="Enter price">
-    <button onclick="addItem()">Add Item</button>
+  <input type="text" id="itemName" placeholder="Item Name">
+  <input type="number" id="itemPrice" placeholder="Item Price">
+  <input type="number" id="itemQty" placeholder="Quantity">
+
+  <button onclick="addItem()">Add to Cart</button>
+
+  <ul id="cartList"></ul>
+
+  <div class="total">
+    Total: ₹ <span id="totalPrice">0</span>
+  </div>
 </div>
 
-<div class="card-container" id="cardContainer"></div>
-
 <script>
-function addItem() {
-    let name = document.getElementById("itemName").value;
-    let price = document.getElementById("itemPrice").value;
+  let total = 0;
 
-    if (name === "" || price === "") {
-        alert("Please enter item and price");
-        return;
+  function addItem() {
+    const name = document.getElementById("itemName").value;
+    const price = parseFloat(document.getElementById("itemPrice").value);
+    const qty = parseInt(document.getElementById("itemQty").value);
+
+    if (!name || isNaN(price) || isNaN(qty)) {
+      alert("Please enter valid details!");
+      return;
     }
 
-    let card = document.createElement("div");
-    card.className = "card";
+    const itemTotal = price * qty;
+    total += itemTotal;
 
-    card.innerHTML = `
-        <h3>${name}</h3>
-        <p class="price">₹${price}</p>
-    `;
+    const li = document.createElement("li");
+    li.innerHTML = `${name} (x${qty}) <span>₹ ${itemTotal}</span>`;
+    document.getElementById("cartList").appendChild(li);
 
-    document.getElementById("cardContainer").appendChild(card);
+    document.getElementById("totalPrice").innerText = total;
 
     // Clear inputs
     document.getElementById("itemName").value = "";
     document.getElementById("itemPrice").value = "";
-}
+    document.getElementById("itemQty").value = "";
+  }
 </script>
 
 </body>
