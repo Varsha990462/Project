@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grocery Cards</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        margin: 0;
+        padding: 20px;
+    }
+
+    h2 {
+        text-align: center;
+    }
+
+    .form-container {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    input {
+        padding: 8px;
+        margin: 5px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+
+    button {
+        padding: 8px 15px;
+        border: none;
+        background: green;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: darkgreen;
+    }
+
+    .card-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: center;
+    }
+
+    .card {
+        background: white;
+        width: 180px;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        text-align: center;
+    }
+
+    .price {
+        color: green;
+        font-weight: bold;
+        margin-top: 8px;
+    }
+</style>
+</head>
+
+<body>
+
+<h2>Grocery Items</h2>
+
+<div class="form-container">
+    <input type="text" id="itemName" placeholder="Enter item name">
+    <input type="number" id="itemPrice" placeholder="Enter price">
+    <button onclick="addItem()">Add Item</button>
+</div>
+
+<div class="card-container" id="cardContainer"></div>
+
+<script>
+function addItem() {
+    let name = document.getElementById("itemName").value;
+    let price = document.getElementById("itemPrice").value;
+
+    if (name === "" || price === "") {
+        alert("Please enter item and price");
+        return;
+    }
+
+    let card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+        <h3>${name}</h3>
+        <p class="price">₹${price}</p>
+    `;
+
+    document.getElementById("cardContainer").appendChild(card);
+
+    // Clear inputs
+    document.getElementById("itemName").value = "";
+    document.getElementById("itemPrice").value = "";
+}
+</script>
+
+</body>
+</html>
